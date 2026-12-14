@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <title>404 — KERNEL PANIC // JeetOS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2307090D'/%3E%3Crect x='2' y='2' width='28' height='28' rx='3' fill='none' stroke='%2310B981' stroke-width='2'/%3E%3Ctext x='6' y='21' fill='%2310B981' font-family='monospace' font-size='13' font-weight='700'%3EJR%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="workspace-main">
+    <section class="os-section">
+      <div class="title-block">
+        <div class="tb-cell"><span class="tb-k">FAULT</span><span class="tb-v">0x00000404</span></div>
+        <div class="tb-cell"><span class="tb-k">SIGNAL</span><span class="tb-v">ENOENT</span></div>
+        <div class="tb-cell"><span class="tb-k">STATE</span><span class="tb-v">KERNEL PANIC</span></div>
+        <div class="tb-cell"><span class="tb-k">RECOVERY</span><span class="tb-v">WARM REBOOT</span></div>
+        <div class="tb-cell"><span class="tb-k">OWNER</span><span class="tb-v">JR</span></div>
+      </div>
+      <h1 class="hero-title">KERNEL PANIC (404)</h1>
+      <p class="hero-sub">VFS_PATH_NOT_FOUND — Requested inode does not exist in JeetOS.</p>
+      <pre class="code-view mt-2"><code>[  0.000] Oops: 0004 [#1] JeetOS 2026.4-cse-gls
+[  0.002] Call Trace:
+[  0.004]  &lt;IRQ&gt; vfs_lookup_inode+0x1a/0x40
+[  0.006]  http_route_dispatch+0x28/0x60
+[  0.008] ---[ end Kernel panic - not syncing: Attempted to read missing route ]---</code></pre>
+      <div class="hero-actions mt-2">
+        <a href="./index.html" class="btn btn-primary">Reboot to JeetOS (./index.html)</a>
+        <a href="./tests.html" class="btn">Run Self-Tests</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

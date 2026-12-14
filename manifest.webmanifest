@@ -1,0 +1,17 @@
+{
+  "name": "JeetOS — Jeet Raval Portfolio",
+  "short_name": "JeetOS",
+  "description": "Systems-Minded Full-Stack & AI Builder portfolio OS for Jeet Raval (B.Tech CSE, GLS University).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07090D",
+  "theme_color": "#10B981",
+  "icons": [
+    {
+      "src": "./assets/og-share.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

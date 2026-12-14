@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+  <title>JeetOS — Jeet Raval | Systems-Minded Full-Stack &amp; AI Builder</title>
+  <meta name="description" content="Jeet Raval — B.Tech CSE (Semester 4, 2026) at GLS University. Systems-Minded Full-Stack & AI Builder: interactive OS labs, C++ DSA visualizer, architecture blueprints, and verified credentials.">
+  <meta property="og:title" content="JeetOS — Jeet Raval Portfolio">
+  <meta property="og:description" content="An interactive tiny operating system portfolio: virtual filesystem CLI, system architecture blueprints, 8085/scheduler/paging/logic labs, C++ DSA visualizer, and PCIe Credentials Vault.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/og-share.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JeetOS — Jeet Raval">
+  <meta name="twitter:description" content="Systems-Minded Full-Stack & AI Builder · B.Tech CSE Sem 4 @ GLS University.">
+  <meta name="twitter:image" content="./assets/og-share.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2307090D'/%3E%3Crect x='2' y='2' width='28' height='28' rx='3' fill='none' stroke='%2310B981' stroke-width='2'/%3E%3Ctext x='6' y='21' fill='%2310B981' font-family='monospace' font-size='13' font-weight='700'%3EJR%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to workspace</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Static SVG Noise Layer (zero per-frame cost) -->
+  <svg class="film-grain" aria-hidden="true" width="0" height="0">
+    <filter id="jeet-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+    </filter>
+  </svg>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Skippable Boot Overlay (~0.8s, once per session) -->
+  <div id="boot-screen" class="boot-screen" role="status" aria-label="JeetOS Boot Sequence" hidden>
+    <div class="boot-frame">
+      <div class="boot-header">
+        <span class="badge-mono">JEETOS BIOS v4.2026</span>
+        <span class="boot-hint">Press any key or click to skip</span>
+      </div>
+      <pre id="boot-log" class="boot-log"></pre>
+      <button type="button" id="boot-skip-btn" class="btn btn-sm">Skip Boot [Space]</button>
+    </div>
+  </div>
+
+  <!-- Top System Bar / Recruiter Quick-Scan Dock -->
+  <header class="sys-header">
+    <div class="sys-bar">
+      <div class="sys-brand">
+        <span class="status-led" aria-hidden="true"></span>
+        <span class="brand-name">JeetOS</span>
+        <span class="brand-meta" id="sys-uptime-chip">UP 00:00</span>
+      </div>
+
+      <nav class="quick-nav" aria-label="Primary sections">
+        <a href="#sec-overview" class="nav-link is-active" data-nav-sec="sec-overview" data-i18n="nav.overview">01 Overview</a>
+        <a href="#sec-blueprints" class="nav-link" data-nav-sec="sec-blueprints" data-i18n="nav.blueprints">02 Architectures</a>
+        <a href="#sec-dsalab" class="nav-link" data-nav-sec="sec-dsalab" data-i18n="nav.dsalab">03 C++ &amp; Stack</a>
+        <a href="#sec-credentials" class="nav-link" data-nav-sec="sec-credentials" data-i18n="nav.credentials">04 Education &amp; Credentials</a>
+        <a href="#sec-contact" class="nav-link" data-nav-sec="sec-contact" data-i18n="nav.contact">05 Resume / Connect</a>
+      </nav>
+
+      <div class="sys-controls">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="btn-chip is-active" data-lang-choice="en" aria-pressed="true">EN</button>
+          <button type="button" class="btn-chip" data-lang-choice="gu" aria-pressed="false">ગુજરાતી</button>
+          <button type="button" class="btn-chip" data-lang-choice="hi" aria-pressed="false">हिन्दी</button>
+        </div>
+
+        <button type="button" id="theme-toggle-btn" class="btn-chip" title="Toggle Theme (dark / paper / contrast)">
+          THEME: <span id="theme-btn-label" class="dock-btn-val">DARK</span>
+        </button>
+
+        <button type="button" id="sound-toggle-btn" class="btn-chip" aria-pressed="false" title="Toggle subtle UI click audio">
+          SFX: <span class="dock-btn-val">OFF</span>
+        </button>
+
+        <button type="button" id="reader-toggle-btn" class="btn-chip" aria-pressed="false" title="Flatten into linear Reader mode">
+          READER
+        </button>
+
+        <button type="button" id="palette-trigger-btn" class="btn-chip btn-accent" title="Command Palette (Ctrl+K or /)">
+          CMD <kbd>Ctrl+K</kbd>
+        </button>
+
+        <button type="button" id="shortcut-trigger-btn" class="btn-chip" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+          ?
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Asymmetric Grid: Ruler + 12-Col Workspace + Live Kernel Log Gutter -->
+  <div class="os-shell">
+    <div class="edge-ruler" aria-hidden="true">
+      <span>000</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span>
+    </div>
+
+    <main id="main-content" class="workspace-main" tabindex="-1">
+
+      <!-- SECTION 01: OVERVIEW & HERO + MINI TERMINAL -->
+      <section id="sec-overview" class="os-section" data-pid="101" aria-labelledby="h-overview">
+        <div class="title-block">
+          <div class="tb-cell"><span class="tb-k">DWG NO.</span><span class="tb-v">JEET-01</span></div>
+          <div class="tb-cell"><span class="tb-k">PID</span><span class="tb-v">101 / init</span></div>
+          <div class="tb-cell"><span class="tb-k">REV</span><span class="tb-v">4.2026</span></div>
+          <div class="tb-cell"><span class="tb-k">SCALE</span><span class="tb-v">1:1 SYS</span></div>
+          <div class="tb-cell"><span class="tb-k">DRAWN BY</span><span class="tb-v">JR</span></div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker" data-i18n="heroKicker"></p>
+            <h1 id="h-overview" class="hero-title">Jeet Raval</h1>
+            <p class="hero-sub" id="hero-tagline"></p>
+            <p class="hero-headline" data-i18n="heroHeadline"></p>
+            <p class="hero-bio" data-i18n="shortBio"></p>
+
+            <div class="hero-actions">
+              <button type="button" id="hero-resume-btn" class="btn btn-primary">Resume.sh</button>
+              <a href="#sec-blueprints" class="btn">Inspect Blueprints</a>
+              <a href="#sec-oslab" class="btn">Launch OS/8085 Lab</a>
+              <button type="button" id="hero-copy-email" class="btn">Copy Email</button>
+            </div>
+
+            <div class="hero-stats" id="hero-stats">
+              <div class="stat-cell"><span class="stat-k">COURSEWORK</span><span class="stat-v">6 Core CS</span></div>
+              <div class="stat-cell"><span class="stat-k">PROJECTS</span><span class="stat-v" id="stat-projects-count">6 Blueprints</span></div>
+              <div class="stat-cell"><span class="stat-k">CREDENTIALS</span><span class="stat-v" id="stat-creds-count">4 / 6 Slots</span></div>
+              <div class="stat-cell"><span class="stat-k">LANGUAGES</span><span class="stat-v">EN · GU · HI</span></div>
+            </div>
+          </div>
+
+          <aside class="hero-terminal-wrap" aria-label="Quick Shell">
+            <div class="pane-head">
+              <span class="pane-title">jsh — /home/jeet (mini-tty)</span>
+              <div class="pane-actions">
+                <a href="#sec-terminal" class="btn-chip">Expand Shell</a>
+              </div>
+            </div>
+            <div id="hero-terminal-mount" class="terminal-pane terminal-mini"></div>
+          </aside>
+        </div>
+
+        <!-- Recruiter 30-second TL;DR + Long Bio -->
+        <div class="overview-split">
+          <article class="panel tldr-panel" aria-labelledby="tldr-heading">
+            <h2 id="tldr-heading" class="panel-title" data-i18n="tldrTitle"></h2>
+            <dl id="tldr-list" class="tldr-dl"></dl>
+          </article>
+
+          <article class="panel about-panel" aria-labelledby="about-heading">
+            <h2 id="about-heading" class="panel-title" data-i18n="sections.overview"></h2>
+            <p class="one-liner-quote" data-i18n="oneLiner"></p>
+            <p class="long-bio" data-i18n="longBio"></p>
+            <p class="philosophy-line"><span class="mono-label">PHILOSOPHY:</span> <span id="about-philosophy"></span></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 02: INTERACTIVE VFS TERMINAL (Phase 3) -->
+      <section id="sec-terminal" class="os-section" data-pid="104" aria-labelledby="h-terminal">
+        <div class="title-block">
+          <div class="tb-cell"><span class="tb-k">DWG NO.</span><span class="tb-v">JEET-02</span></div>
+          <div class="tb-cell"><span class="tb-k">PID</span><span class="tb-v">104 / jsh</span></div>
+          <div class="tb-cell"><span class="tb-k">REV</span><span class="tb-v">POSIX-SUB</span></div>
+          <div class="tb-cell"><span class="tb-k">MODE</span><span class="tb-v">VFS + PIPES</span></div>
+          <div class="tb-cell"><span class="tb-k">DRAWN BY</span><span class="tb-v">JR</span></div>
+        </div>
+        <div class="section-head">
+          <h2 id="h-terminal" class="section-title" data-i18n="sections.terminal">Interactive VFS Shell</h2>
+          <div class="section-tools">
+            <button type="button" id="term-fullscreen-btn" class="btn btn-sm">Toggle Fullscreen</button>
+          </div>
+        </div>
+        <div id="full-terminal-mount" class="terminal-pane terminal-full"></div>
+      </section>
+
+      <!-- SECTION 03: ARCHITECTURE BLUEPRINTS (Phase 4) -->
+      <section id="sec-blueprints" class="os-section" data-pid="201" aria-labelledby="h-blueprints">
+        <div class="title-block">
+          <div class="tb-cell"><span class="tb-k">DWG NO.</span><span class="tb-v">JEET-03</span></div>
+          <div class="tb-cell"><span class="tb-k">PID</span><span class="tb-v">201 / archd</span></div>
+          <div class="tb-cell"><span class="tb-k">REV</span><span class="tb-v">REPO-SYNC</span></div>
+          <div class="tb-cell"><span class="tb-k">SCALE</span><span class="tb-v">SVG / LIVE</span></div>
+          <div class="tb-cell"><span class="tb-k">DRAWN BY</span><span class="tb-v">JR</span></div>
+        </div>
+        <h2 id="h-blueprints" class="section-title" data-i18n="sections.blueprints">System Architecture Blueprints</h2>
+        <div id="blueprint-mount" class="mount-slot"></div>
+      </section>
+
+      <!-- SECTION 04: OS & HARDWARE LAB (Phase 5) -->
+      <section id="sec-oslab" class="os-section" data-pid="301" aria-labelledby="h-oslab">
+        <div class="title-block">
+          <div class="tb-cell"><span class="tb-k">DWG NO.</span><span class="tb-v">JEET-04</span></div>
+          <div class="tb-cell"><span class="tb-k">PID</span><span class="tb-v">301 / oslabd</span></div>
+          <div class="tb-cell"><span class="tb-k">REV</span><span class="tb-v">LAB-5</span></div>
+          <div class="tb-cell"><span class="tb-k">SUBSYS</span><span class="tb-v">CPU·MEM·8085·GATES</span></div>
+          <div class="tb-cell"><span class="tb-k">DRAWN BY</span><span class="tb-v">JR</span></div>
+        </div>
+        <h2 id="h-oslab" class="section-title" data-i18n="sections.oslab">OS &amp; Hardware Coursework Lab</h2>
+        <div id="oslab-mount" class="mount-slot"></div>
+      </section>
+
+      <!-- SECTION 05: C++ DSA LAB (Phase 6) -->
+      <section id="sec-dsalab" class="os-section" data-pid="401" aria-labelledby="h-dsalab">
+        <div class="title-block">
+          <div class="tb-cell"><span class="tb-k">DWG NO.</span><span class="tb-v">JEET-05</span></div>
+          <div class="tb-cell"><span class="tb-k">PID</span><span class="tb-v">401 / cpplab</span></div>
+          <div class="tb-cell"><span class="tb-k">REV</span><span class="tb-v">C++20</span></div>
+          <div class="tb-cell"><span class="tb-k">PARADIGMS</span><span class="tb-v">6 MODES</span></div>
+          <div class="tb-cell"><span class="tb-k">DRAWN BY</span><span class="tb-v">JR</span></div>
+        </div>
+        <h2 id="h-dsalab" class="section-title" data-i18n="sections.dsalab">C++ Algorithms &amp; Complexity Lab</h2>
+        <div id="dsalab-mount" class="mount-slot"></div>
+      </section>
+
+      <!-- SECTION 06: CREDENTIALS VAULT & SKILLS MATRIX (Phase 7) -->
+      <section id="sec-credentials" class="os-section" data-pid="501" aria-labelledby="h-credentials">
+        <div class="title-block">
+          <div class="tb-cell"><span class="tb-k">DWG NO.</span><span class="tb-v">JEET-06</span></div>
+          <div class="tb-cell"><span class="tb-k">PID</span><span class="tb-v">501 / vaultd</span></div>
+          <div class="tb-cell"><span class="tb-k">REV</span><span class="tb-v">PCIe-6X</span></div>
+          <div class="tb-cell"><span class="tb-k">SLOTS</span><span class="tb-v">4 FILLED / 2 OPEN</span></div>
+          <div class="tb-cell"><span class="tb-k">DRAWN BY</span><span class="tb-v">JR</span></div>
+        </div>
+        <h2 id="h-credentials" class="section-title" data-i18n="sections.credentials">Credentials Expansion Board &amp; Stack</h2>
+        <div id="credentials-mount" class="mount-slot"></div>
+        <div id="skills-mount" class="mount-slot"></div>
+      </section>
+
+      <!-- SECTION 07: JOURNEY COMMIT GRAPH & EDUCATION (Phase 7) -->
+      <section id="sec-journey" class="os-section" data-pid="601" aria-labelledby="h-journey">
+        <div class="title-block">
+          <div class="tb-cell"><span class="tb-k">DWG NO.</span><span class="tb-v">JEET-07</span></div>
+          <div class="tb-cell"><span class="tb-k">PID</span><span class="tb-v">601 / gitlog</span></div>
+          <div class="tb-cell"><span class="tb-k">REV</span><span class="tb-v">SEM-4</span></div>
+          <div class="tb-cell"><span class="tb-k">BRANCHES</span><span class="tb-v">5 TRACKS</span></div>
+          <div class="tb-cell"><span class="tb-k">DRAWN BY</span><span class="tb-v">JR</span></div>
+        </div>
+        <h2 id="h-journey" class="section-title" data-i18n="sections.journey">Commit Graph &amp; Education</h2>
+        <div id="journey-mount" class="mount-slot"></div>
+      </section>
+
+      <!-- SECTION 08: CONTACT DOCK & BACKGROUND THREADS (Phase 7) -->
+      <section id="sec-contact" class="os-section" data-pid="701" aria-labelledby="h-contact">
+        <div class="title-block">
+          <div class="tb-cell"><span class="tb-k">DWG NO.</span><span class="tb-v">JEET-08</span></div>
+          <div class="tb-cell"><span class="tb-k">PID</span><span class="tb-v">701 / iod</span></div>
+          <div class="tb-cell"><span class="tb-k">REV</span><span class="tb-v">ZERO-COST</span></div>
+          <div class="tb-cell"><span class="tb-k">PROTO</span><span class="tb-v">MAILTO / VCF</span></div>
+          <div class="tb-cell"><span class="tb-k">DRAWN BY</span><span class="tb-v">JR</span></div>
+        </div>
+        <h2 id="h-contact" class="section-title" data-i18n="sections.contact">I/O Dock &amp; Background Threads</h2>
+        <div id="contact-mount" class="mount-slot"></div>
+        <div id="offclock-mount" class="mount-slot"></div>
+      </section>
+
+    </main>
+
+    <!-- Live dmesg Kernel Log Gutter -->
+    <aside class="kernel-gutter" aria-label="Live Kernel Event Log">
+      <div class="pane-head">
+        <span class="pane-title">dmesg // kernel.log</span>
+        <button type="button" id="klog-clear-btn" class="btn-chip">CLR</button>
+      </div>
+      <ol id="klog-list" class="klog-list" aria-live="polite"></ol>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="sys-footer">
+    <div class="footer-inner">
+      <span id="footer-identity">Jeet Raval · B.Tech CSE (Sem 4, 2026) · GLS University</span>
+      <div class="footer-links">
+        <a id="footer-email-link" href="#sec-contact">Email</a>
+        <a id="footer-github-link" href="https://github.com/Jeetraval3" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a id="footer-linkedin-link" href="https://www.linkedin.com/in/jeet-raval-182175382/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="./tests.html">Self-Tests</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Quick Dock -->
+  <nav class="mobile-dock" aria-label="Mobile quick navigation">
+    <a href="#sec-overview">01 Info</a>
+    <a href="#sec-blueprints">02 Arch</a>
+    <a href="#sec-oslab">03 Lab</a>
+    <a href="#sec-credentials">04 Vault</a>
+    <button type="button" id="mobile-cmd-btn">CMD</button>
+  </nav>
+
+  <!-- Native Dialogs (top-layer, no role="dialog", no aria-modal) -->
+  <dialog id="palette-dialog" class="os-dialog palette-dialog" closedby="any" aria-labelledby="palette-title">
+    <div class="dialog-head">
+      <h1 id="palette-title" class="dialog-title">JeetOS Command Palette</h1>
+      <button type="button" id="palette-close" class="btn-chip">Esc</button>
+    </div>
+    <div class="palette-search-row">
+      <label for="palette-input" class="sr-only">Search commands, projects, credentials, files</label>
+      <input id="palette-input" type="search" class="palette-input" placeholder="Search sections, projects, repos, credentials, commands..." autocomplete="off" autofocus>
+    </div>
+    <ul id="palette-results" class="palette-results" role="listbox" aria-label="Command palette matches"></ul>
+  </dialog>
+
+  <dialog id="shortcut-dialog" class="os-dialog" closedby="any" aria-labelledby="shortcut-title">
+    <div class="dialog-head">
+      <h1 id="shortcut-title" class="dialog-title">Keyboard Shortcuts</h1>
+      <button type="button" class="btn-chip" data-close-dialog>Esc</button>
+    </div>
+    <dl class="shortcut-grid">
+      <dt><kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>/</kbd></dt><dd>Open Command Palette</dd>
+      <dt><kbd>?</kbd></dt><dd>Open this Shortcut Sheet</dd>
+      <dt><kbd>`</kbd></dt><dd>Focus Terminal input</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close active modal or inspector</dd>
+      <dt><kbd>Tab</kbd> (in shell)</dt><dd>Autocomplete command or VFS path</dd>
+      <dt><kbd>↑</kbd> / <kbd>↓</kbd> (in shell)</dt><dd>Cycle command history</dd>
+      <dt><kbd>Ctrl</kbd>+<kbd>L</kbd> / <kbd>Ctrl</kbd>+<kbd>C</kbd></dt><dd>Clear screen / cancel line in shell</dd>
+      <dt><kbd>Space</kbd> / <kbd>→</kbd> / <kbd>←</kbd> (DSA Lab)</dt><dd>Play-pause / step forward / step back</dd>
+    </dl>
+  </dialog>
+
+  <dialog id="inspector-dialog" class="os-dialog inspector-dialog" closedby="any" aria-labelledby="inspector-title">
+    <div class="dialog-head">
+      <h1 id="inspector-title" class="dialog-title">Node Inspector</h1>
+      <button type="button" class="btn-chip" data-close-dialog>Esc</button>
+    </div>
+    <div id="inspector-body" class="dialog-body"></div>
+  </dialog>
+
+  <dialog id="credential-dialog" class="os-dialog" closedby="any" aria-labelledby="cred-dialog-title">
+    <div class="dialog-head">
+      <h1 id="cred-dialog-title" class="dialog-title">Credential Inspector</h1>
+      <button type="button" class="btn-chip" data-close-dialog>Esc</button>
+    </div>
+    <div id="cred-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <dialog id="resume-dialog" class="os-dialog resume-dialog" closedby="any" aria-labelledby="resume-dialog-title">
+    <div class="dialog-head no-print">
+      <h1 id="resume-dialog-title" class="dialog-title">Resume.sh — Jeet Raval</h1>
+      <button type="button" class="btn-chip" data-close-dialog>Esc</button>
+    </div>
+    <div id="resume-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-box">
+      <h2>Jeet Raval — Systems-Minded Full-Stack &amp; AI Builder</h2>
+      <p>B.Tech CSE, 2nd Year (Semester 4, 2026), GLS University. Languages: English, Gujarati, Hindi.</p>
+      <p>I like knowing how things work all the way down, from logic gates to the browser, and building useful things with whatever tools are free.</p>
+      <ul>
+        <li>GitHub: <a href="https://github.com/Jeetraval3">https://github.com/Jeetraval3</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/jeet-raval-182175382/">https://www.linkedin.com/in/jeet-raval-182175382/</a></li>
+        <li>StudyStack AI: <a href="https://github.com/Jeetraval3/studystack-ai">https://github.com/Jeetraval3/studystack-ai</a></li>
+        <li>JeevanSetu Backend (SIH 26133): <a href="https://github.com/The-Forgery/jeevansetu-backend">https://github.com/The-Forgery/jeevansetu-backend</a></li>
+        <li>SehatSetu Full-Stack + AI Triage (SIH 26133): <a href="https://github.com/The-Forgery/SehatSetu-back-front">https://github.com/The-Forgery/SehatSetu-back-front</a></li>
+        <li>Credentials: Power BI Certificate, Arduino Hardware Workshop Certificate, AWS Course Completion Certificate, AWS Badge.</li>
+        <li>Email: Jeetraval358 [at] gmail.com (enable JavaScript for one-click mailto and interactive OS labs).</li>
+      </ul>
+    </div>
+  </noscript>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
